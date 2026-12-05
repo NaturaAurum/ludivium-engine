@@ -1,0 +1,22 @@
+<Project>
+  <!-- Ludivium template draft (experimental). -->
+  <PropertyGroup>
+    <!-- Template version marker used by the migration policy. Not a package version. -->
+    <LudiviumTemplateVersion>0.1.0</LudiviumTemplateVersion>
+
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <!-- Reproducible restore: package versions come from Directory.Packages.props, hashes from packages.lock.json. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(ContinuousIntegrationBuild)' == 'true'">
+    <RestoreLockedMode>true</RestoreLockedMode>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <UseMonoRuntime>true</UseMonoRuntime>
+    <!-- Single-threaded WASM, no trimming or AOT: ADR-009 default build and the Debug IL path measured in #2. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/MyGame.Core.csproj" />
+    <!-- Assets live outside the host so other hosts can share them. -->
+    <Content Include="../../assets/replay/sample.json" Link="wwwroot/assets/replay/sample.json" />
+    <Content Include="../../assets/sprites/sprite.svg" Link="wwwroot/assets/sprites/sprite.svg" />
+  </ItemGroup>
+</Project>

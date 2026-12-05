@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/artifacts/
+**/evidence/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.vs/
+.vscode/
+.idea/
+.sem/

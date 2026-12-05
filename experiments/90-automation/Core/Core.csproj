@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Ludivium.Baseline.Core</AssemblyName>
+    <RootNamespace>Ludivium.Baseline</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../32-conformance/Core.cs" Link="Conformance/Core.cs" />
+  </ItemGroup>
+</Project>

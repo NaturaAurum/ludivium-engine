@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <UseMonoRuntime>true</UseMonoRuntime>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AssemblyName>Ludivium.Baseline.Browser</AssemblyName>
+    <RootNamespace>Ludivium.Baseline.Browser</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);wwwroot-debug/**;wwwroot-release/**</DefaultItemExcludes>
+    <LudiviumAutomation Condition="'$(LudiviumAutomation)' == '' and '$(Configuration)' == 'Debug'">true</LudiviumAutomation>
+    <LudiviumAutomation Condition="'$(LudiviumAutomation)' == ''">false</LudiviumAutomation>
+    <_LudiviumAutomationEnabled Condition="'$(Configuration)' == 'Debug' and '$(LudiviumAutomation)' == 'true'">true</_LudiviumAutomationEnabled>
+    <_LudiviumAutomationEnabled Condition="'$(_LudiviumAutomationEnabled)' == ''">false</_LudiviumAutomationEnabled>
+    <DefineConstants Condition="'$(_LudiviumAutomationEnabled)' == 'true'">$(DefineConstants);LUDIVIUM_AUTOMATION</DefineConstants>
+  </PropertyGroup>
+  <Target Name="RejectAutomationInNonDebug" BeforeTargets="BeforeBuild;Restore;CollectPackageReferences;ResolveProjectReferences;ComputeFilesToPublish">
+    <Error Condition="'$(Configuration)' != 'Debug' and '$(LudiviumAutomation)' == 'true'"
+           Text="LudiviumAutomation=true is forbidden when Configuration is '$(Configuration)' (Debug only)." />
+  </Target>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+    <Content Include="../../32-conformance/fixture.json" Link="wwwroot/fixture.json" />
+    <Content Include="../../browser-loop/wwwroot/sprite.svg" Link="wwwroot/sprite.svg" />
+    <Content Include="../../webgpu/wwwroot/scene.wgsl" Link="wwwroot/scene.wgsl" />
+    <Content Include="../../webgpu/wwwroot/renderer.js" Link="wwwroot/renderer.js" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_LudiviumAutomationEnabled)' == 'true'">
+    <ProjectReference Include="../Automation/Automation.csproj" />
+    <Content Include="wwwroot-debug/main.js" Link="wwwroot/main.js" />
+    <Content Include="wwwroot-debug/automation-adapter.js" Link="wwwroot/automation-adapter.js" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_LudiviumAutomationEnabled)' != 'true'">
+    <Content Include="wwwroot-release/main.js" Link="wwwroot/main.js" />
+  </ItemGroup>
+</Project>

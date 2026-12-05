@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Ludivium.Baseline.Desktop</AssemblyName>
+    <RootNamespace>Ludivium.Baseline.Desktop</RootNamespace>
+    <LudiviumAutomation Condition="'$(LudiviumAutomation)' == '' and '$(Configuration)' == 'Debug'">true</LudiviumAutomation>
+    <LudiviumAutomation Condition="'$(LudiviumAutomation)' == ''">false</LudiviumAutomation>
+    <_LudiviumAutomationEnabled Condition="'$(Configuration)' == 'Debug' and '$(LudiviumAutomation)' == 'true'">true</_LudiviumAutomationEnabled>
+    <_LudiviumAutomationEnabled Condition="'$(_LudiviumAutomationEnabled)' == ''">false</_LudiviumAutomationEnabled>
+    <DefineConstants Condition="'$(_LudiviumAutomationEnabled)' == 'true'">$(DefineConstants);LUDIVIUM_AUTOMATION</DefineConstants>
+  </PropertyGroup>
+  <Target Name="RejectAutomationInNonDebug" BeforeTargets="BeforeBuild;Restore;CollectPackageReferences;ResolveProjectReferences;ComputeFilesToPublish">
+    <Error Condition="'$(Configuration)' != 'Debug' and '$(LudiviumAutomation)' == 'true'"
+           Text="LudiviumAutomation=true is forbidden when Configuration is '$(Configuration)' (Debug only)." />
+  </Target>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_LudiviumAutomationEnabled)' == 'true'">
+    <ProjectReference Include="../Automation/Automation.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_LudiviumAutomationEnabled)' != 'true'">
+    <Compile Remove="NativeSocketServer.cs" />
+  </ItemGroup>
+</Project>

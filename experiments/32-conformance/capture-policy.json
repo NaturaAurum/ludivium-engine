@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 64,
+  "height": 32,
+  "format": "rgba8unorm",
+  "colorSpace": "sRGB-encoded RGB values, no sRGB target transfer, linear alpha",
+  "alpha": "straight; background RGB and alpha are zero",
+  "rowOrder": "top-to-bottom",
+  "rowBytes": 256,
+  "maxChannelDelta": 0,
+  "maxDifferingPixels": 0,
+  "texture": { "version": 1, "sha256": "488bcba180db2eb70c45723ef1a430b5ed4dad32751b8354cf9e706fbf73c4ca" },
+  "shader": { "version": 1, "sha256": "085b2490a35790251540bc9c587defbe685278ed558678b2f996759408e4bfae" },
+  "expectedSha256": "715eed358876010b0209f807d7179a9c48af50e6f77e66d09ab7dba2c63b69e4"
+}

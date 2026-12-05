@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Game core and scripts. No host, JS, or GPU references: runs on CoreCLR and browser WASM. -->
+</Project>

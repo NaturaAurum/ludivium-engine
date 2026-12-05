@@ -55,9 +55,9 @@ The template and automation guides document their additional checks and prerequi
 
 ## Development and contributions
 
-Development and issue tracking take place in a private repository. This repository contains selected, reviewed snapshots published by the maintainer. The private repository remains the development source of truth; changes are not synchronized back from this repository.
+Development and internal planning take place in a private repository. This repository contains selected, reviewed snapshots published by the maintainer. The private repository remains the development source of truth; changes are not synchronized back from this repository.
 
-Issues, pull requests, discussions, and public CI are disabled for now. External contributions are not being accepted. The detailed publication and maintenance policy is still being finalized. The first public commit is an export of existing work, not the start date of the project.
+Issues and discussions are open for bug reports, questions, and feedback. Pull requests and GitHub Actions remain disabled; external code contributions are not being accepted. The detailed publication and maintenance policy is still being finalized. The first public commit is an export of existing work, not the start date of the project.
 
 Private deployment configuration, internal project-management links, raw environment logs, and the private Git history are not part of this snapshot.
 
